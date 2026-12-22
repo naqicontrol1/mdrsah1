@@ -10,7 +10,7 @@
 <h2 id="msg">⏳ جارٍ تحميل الاختبار…</h2>
 <script>
 (function(){
-var SERVER="https://script.google.com/macros/s/AKfycbzvLFbLuPc-LVXpFEJD4Xx5fVUrTRIFkulnm0pFfRk2IXE0TZ4mDAl3v9lnjnTlEp4/exec";
+var SERVER="https://script.google.com/macros/s/AKfycbyfsGbGzBDc36V2iaHIxLYEO2ahV0_0BKnEdySs4eFc3wA5bZPmJP1vUfRNi9J6eVs2/exec";
 var msg=document.getElementById("msg"),id=new URLSearchParams(location.search).get("e");
 function fail(t,retry){msg.textContent="⚠️ "+t;
  if(retry){var b=document.createElement("button");b.textContent="إعادة المحاولة";b.onclick=function(){location.reload()};document.body.appendChild(b)}}
