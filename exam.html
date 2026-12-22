@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الاختبار</title>
+<style>body{font-family:Tahoma,Arial,sans-serif;text-align:center;padding:60px 16px;color:#0b6e63}button{font:inherit;padding:10px 24px;margin-top:16px}</style>
+</head>
+<body>
+<h2 id="msg">⏳ جارٍ تحميل الاختبار…</h2>
+<script>
+(function(){
+var SERVER="https://script.google.com/macros/s/AKfycbzvLFbLuPc-LVXpFEJD4Xx5fVUrTRIFkulnm0pFfRk2IXE0TZ4mDAl3v9lnjnTlEp4/exec";
+var msg=document.getElementById("msg"),id=new URLSearchParams(location.search).get("e");
+function fail(t,retry){msg.textContent="⚠️ "+t;
+ if(retry){var b=document.createElement("button");b.textContent="إعادة المحاولة";b.onclick=function(){location.reload()};document.body.appendChild(b)}}
+if(!id){fail("الرابط ناقص. اطلب الرابط من المعلم.");return}
+fetch(SERVER+"?get="+encodeURIComponent(id),{credentials:"omit",cache:"no-store"})
+ .then(function(r){return r.json()})
+ .then(function(j){if(!j.ok){fail(j.error);return}document.open();document.write(j.html);document.close()})
+ .catch(function(){fail("تعذّر تحميل الاختبار. تأكد من الإنترنت.",true)});
+})();
+</script>
+</body>
+</html>
