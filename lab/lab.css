@@ -1,0 +1,50 @@
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#eef3f8;color:#13294b;font:600 17px/1.7 Tajawal,"Segoe UI",Tahoma,sans-serif}
+button,input,textarea{font:inherit;border-radius:12px;margin:0}
+button{cursor:pointer;border:0;padding:10px 18px;background:#0b5cad;color:#fff;font-weight:800;min-height:46px}
+button:disabled{opacity:.55;cursor:default}
+button.alt{background:#fff;color:#0b5cad;border:2px solid #0b5cad}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+input,textarea{border:2px solid #a9b8cb;padding:9px 12px;background:#fff;color:#13294b;width:100%}
+h1,h2{margin:0;line-height:1.35}h1{font-size:1.4rem}h2{font-size:1.15rem;margin-bottom:8px}
+p{margin:6px 0}
+.wrap{max-width:1080px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-top:14px;border:1px solid #d3dde9}
+.mut{color:#4d6078;font-weight:500;font-size:.93rem}
+.err{color:#b3261e;font-weight:800;min-height:1.6em}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9800;background:#b3261e;color:#fff;text-align:center;padding:8px;font-weight:800}
+[hidden]{display:none!important}
+/* الطالب */
+.stu{max-width:440px;margin:0 auto;padding:18px}
+.stu .card{text-align:center}.stu label{display:block;text-align:right;margin:12px 0 4px}
+.stu .code{font-size:1.8rem;letter-spacing:.3em;text-align:center;direction:ltr;font-weight:800}
+.stu button{width:100%;margin-top:14px}
+.sw{position:fixed;left:6px;top:6px;z-index:9700;background:#13294bd9;color:#fff;font-size:13px;min-height:36px;padding:4px 10px;border:1px solid #ffffff80}
+#smp{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9000;background:#143a6b;color:#fff;padding:10px;overflow:auto;text-align:center;font-weight:800}
+#smp .sh{display:flex;justify-content:space-between;font-size:1rem;padding:4px 6px}
+#smp .trk{position:relative;height:74px;margin:8px 22px 14px}
+#smp .ln{position:absolute;right:0;left:0;top:50px;height:8px;border-radius:8px;background:#ffffff55}
+#smp .gt{position:absolute;top:40px;margin-right:-11px;font-size:17px;font-style:normal}
+#smp .me{position:absolute;top:0;margin-right:-16px;font-size:32px;line-height:1.2}
+#smp .big{font-size:1.9rem;line-height:1.5;padding:12px 0}
+#smp .ok{color:#7df0a5}#smp .no{color:#ffb4ab}
+#smp .run{width:100%;max-width:460px;min-height:120px;font-size:1.4rem;background:#f2a900;color:#13294b;margin-top:14px;touch-action:manipulation}
+#smp .qh{font-size:1rem}#smp .qq{font-size:1.35rem;margin:8px auto 14px;max-width:640px}#smp .qq img{display:block;max-width:100%;max-height:24vh;margin:0 auto 8px}
+#smp .os{max-width:640px;margin:0 auto}#smp .os button{display:inline-block;width:47%;margin:1.2%;min-height:74px;font-size:1.15rem;vertical-align:top}
+/* المعلم */
+.top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.top .c{font-size:3.2rem;font-weight:900;letter-spacing:.12em;direction:ltr;line-height:1.1}
+.top .qr{width:150px;height:150px}.top .qr svg{width:100%;height:100%;display:block}
+.top .u{direction:ltr;word-break:break-all;font-size:.95rem}
+.gms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.gm{border:2px solid #d3dde9;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.gm b{font-size:1.1rem}.gm button{margin-top:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}.row input[type=number]{width:84px}.row input[type=checkbox]{width:22px;height:22px}
+.row label{display:flex;gap:8px;align-items:center}
+.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:right;padding:8px;border-bottom:1px solid #d3dde9;white-space:nowrap}th{color:#4d6078}
+td button{min-height:32px;padding:2px 10px;background:#fff;color:#b3261e;border:1px solid #b3261e}
+.off{opacity:.45}
+/* تصحيحات شكل الألعاب على شاشة الطالب */
+.isstu #chr .ctl{display:none}
+.sw.low{top:auto;bottom:10px}
+@media(max-width:700px){.isstu #kba .kt{top:4px}.isstu #kba .tm{top:50px;left:6px;transform:scale(.72);transform-origin:top left;white-space:nowrap}}
