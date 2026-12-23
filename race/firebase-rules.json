@@ -1,0 +1,15 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "lite": {
+      "$room": {
+        ".read": "$room.matches(/^[0-9]{4}$/)",
+        ".write": "$room.matches(/^[0-9]{4}$/)",
+        "join": { "$id": { ".validate": "$id.matches(/^p[a-z0-9]{6,14}$/) && newData.child('n').isString() && newData.child('n').val().length <= 20" } },
+        "ans":  { "$id": { ".validate": "$id.matches(/^p[a-z0-9]{6,14}$/) && newData.child('c').isNumber() && newData.child('c').val() >= 0 && newData.child('c').val() <= 99" } },
+        "$other": { ".validate": "$other.matches(/^(host|pub|me|join|ans)$/)" }
+      }
+    }
+  }
+}
