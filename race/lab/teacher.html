@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>ألعاب 3D المباشرة — المعلم</title>
+<link rel="stylesheet" href="lab.css?v=2"></head><body>
+<div class="wrap">
+  <div class="hd"><h1 id="ttl"></h1><button class="alt" id="back">↩ رجوع للأداة</button></div>
+  <div class="two">
+    <div class="card">
+      <p id="how"></p>
+      <div class="row"><label id="setL" hidden><span id="setT"></span> <select id="set"></select></label></div>
+      <div class="row"><label><input id="d3" type="checkbox" checked> عرض 3D للطلاب</label><span class="mut">بدونه يلعب الجميع بالعرض البسيط.</span></div>
+      <p class="mut" id="info"></p>
+      <button class="go" id="go">ابدأ اللعبة</button>
+      <p class="err" id="err" role="alert"></p>
+    </div>
+    <div class="card">
+      <div>الطلاب الجاهزون</div><div class="big1"><span id="cnt">0</span> <small class="mut">من <span id="all">0</span></small></div>
+      <div class="mut">رمز الغرفة للمتأخرين: <b id="code"></b></div>
+      <div class="tb" id="devs"></div>
+      <div class="row"><button class="alt" id="copy">نسخ تقرير الأجهزة</button><span class="mut" id="copied" role="status"></span></div>
+    </div>
+    <div class="card" id="resC" hidden><h2>نتائج آخر جولة</h2><div class="tb" id="res"></div><div class="row"><button class="alt" id="csv">تنزيل النتائج</button></div></div>
+  </div>
+</div>
+<div class="bar" id="bar" hidden role="status"></div>
+<script src="lab.js?v=2"></script><script src="simple.js?v=2"></script><script src="teacher.js?v=2"></script>
+</body></html>

@@ -1,0 +1,53 @@
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#eef3f8;color:#13294b;font:600 17px/1.7 Tajawal,"Segoe UI",Tahoma,sans-serif}
+button,input,textarea{font:inherit;border-radius:12px;margin:0}
+button{cursor:pointer;border:0;padding:10px 18px;background:#0b5cad;color:#fff;font-weight:800;min-height:46px}
+button:disabled{opacity:.55;cursor:default}
+button.alt{background:#fff;color:#0b5cad;border:2px solid #0b5cad}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+input,textarea{border:2px solid #a9b8cb;padding:9px 12px;background:#fff;color:#13294b;width:100%}
+h1,h2{margin:0;line-height:1.35}h1{font-size:1.4rem}h2{font-size:1.15rem;margin-bottom:8px}
+p{margin:6px 0}
+.wrap{max-width:1080px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-top:14px;border:1px solid #d3dde9}
+.mut{color:#4d6078;font-weight:500;font-size:.93rem}
+.err{color:#b3261e;font-weight:800;min-height:1.6em}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9800;background:#b3261e;color:#fff;text-align:center;padding:8px;font-weight:800}
+[hidden]{display:none!important}
+/* الطالب */
+.stu{max-width:440px;margin:0 auto;padding:18px}
+.stu .card{text-align:center}.stu label{display:block;text-align:right;margin:12px 0 4px}
+.stu .code{font-size:1.8rem;letter-spacing:.3em;text-align:center;direction:ltr;font-weight:800}
+.stu button{width:100%;margin-top:14px}
+.sw{position:fixed;left:54px;top:7px;z-index:9700;background:#13294bd9;color:#fff;font-size:13px;min-height:36px;padding:4px 10px;border:1px solid #ffffff80}
+#smp{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9000;background:#143a6b;color:#fff;padding:10px;overflow:auto;text-align:center;font-weight:800}
+#smp .sh{display:flex;justify-content:space-between;font-size:1rem;padding:4px 6px 4px 48px;min-height:32px}
+#smp .trk{position:relative;height:74px;margin:8px 22px 14px}
+#smp .ln{position:absolute;right:0;left:0;top:50px;height:8px;border-radius:8px;background:#ffffff55}
+#smp .gt{position:absolute;top:40px;margin-right:-11px;font-size:17px;font-style:normal}
+#smp .me{position:absolute;top:0;margin-right:-16px;font-size:32px;line-height:1.2}
+#smp .big{font-size:1.9rem;line-height:1.5;padding:12px 0}
+#smp .ok{color:#7df0a5}#smp .no{color:#ffb4ab}
+#smp .run{width:100%;max-width:460px;min-height:120px;font-size:1.4rem;background:#f2a900;color:#13294b;margin-top:14px;touch-action:manipulation}
+#smp .qh{font-size:1rem}#smp .qq{font-size:1.35rem;margin:8px auto 14px;max-width:640px}#smp .qq img{display:block;max-width:100%;max-height:24vh;margin:0 auto 8px}
+#smp .os{max-width:640px;margin:0 auto}#smp .os button{display:inline-block;width:47%;margin:1.2%;min-height:74px;font-size:1.15rem;vertical-align:top}
+#smp canvas{display:block;margin:0 auto;border-radius:12px}
+#smp .kb{display:flex;gap:10px;justify-content:center;margin-top:10px;direction:ltr}#smp .kb button{flex:1;max-width:170px;min-height:72px;font-size:1.4rem;background:#f2a900;color:#13294b;touch-action:none;-webkit-user-select:none;user-select:none}
+#smp .pn{position:absolute;top:44px;right:10px;left:10px;background:#0d2a50f5;border-radius:14px;padding:14px 8px}
+#smp .fl{padding:6px;color:#ffe27a}
+/* المعلم */
+.hd{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start}
+.go{font-size:1.25rem;width:100%;min-height:60px;background:#15803d;margin-top:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}.row label{display:flex;gap:8px;align-items:center}
+select{font:inherit;border-radius:12px;border:2px solid #a9b8cb;padding:7px 10px;background:#fff;color:#13294b}input[type=checkbox]{width:22px;height:22px}
+.big1{font-size:2.4rem;font-weight:900;line-height:1.2}
+.tb{overflow-x:auto;max-height:52vh;overflow-y:auto}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:right;padding:7px 8px;border-bottom:1px solid #d3dde9;white-space:nowrap}th{color:#4d6078}
+.off{opacity:.45}
+/* تصحيحات شكل الألعاب على شاشة الطالب */
+.isstu #chr .ctl{display:none}
+.sw.low{top:auto;bottom:10px}
+@media(max-width:700px){.isstu #kba .kt{top:4px}.isstu #kba .tm{top:50px;left:6px;transform:scale(.72);transform-origin:top left;white-space:nowrap}}
+.isstu #obstacle header,.isstu #obstacle .ctl,.isstu #obstacle aside,.isstu #obstacle>.card,.isstu #obstacle .set{display:none!important}
+.isstu #obstacle{padding:0;gap:0}
+.isstu #chr .mebar{padding-left:54px}
