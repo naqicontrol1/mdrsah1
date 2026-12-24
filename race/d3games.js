@@ -5,7 +5,7 @@
   if (!window.GAMES || !window.CONTEST || !window.FN) return;
   var esc = KO.esc, COL = KO.AVC, OPC = KO.OPC, LT = KO.LT;
   var Base = FN.Lava.prototype;
-  var SVG = {"pp": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 90\"><defs><linearGradient id=\"g\" x2=\"0\" y2=\"1\"><stop stop-color=\"#f6d28f\"/><stop offset=\"1\" stop-color=\"#b9772f\"/></linearGradient></defs><rect width=\"160\" height=\"90\" fill=\"url(#g)\"/><path d=\"M20 90V38a22 22 0 0144 0v52zM96 90V38a22 22 0 0144 0v52z\" fill=\"#5a3a1a\" opacity=\".55\"/><path d=\"M0 70h160v20H0z\" fill=\"#8a5a2a\"/><path d=\"M20 60h50v6H20zM90 50h50v6H90z\" fill=\"#d9a45c\"/><g transform=\"translate(52 38)\"><circle cx=\"0\" cy=\"-8\" r=\"5\" fill=\"#f1c19a\"/><path d=\"M-5 -3h10v14h-10z\" fill=\"#2a4a8a\"/><path d=\"M-9 4l-9 8M9 4l12 -6\" stroke=\"#2a4a8a\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M-3 11l-4 10M3 11l5 8\" stroke=\"#3a2a1a\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M12 -8l12 -10\" stroke=\"#e8f0ff\" stroke-width=\"2\"/></g><path d=\"M100 20l4 -8 4 8 4 -8 4 8z\" fill=\"#ffd23f\"/><text x=\"80\" y=\"84\" font-size=\"11\" font-weight=\"900\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Tajawal,sans-serif\">أمير فارس 3D</text></svg>", "goldgoal": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 90\"><defs><linearGradient id=\"a\" x2=\"0\" y2=\"1\"><stop stop-color=\"#1f6fe8\"/><stop offset=\"1\" stop-color=\"#bfe9ff\"/></linearGradient></defs><rect width=\"160\" height=\"90\" fill=\"url(#a)\"/><path d=\"M36 90L66 24h28l30 66z\" fill=\"#2fa84f\"/><path d=\"M50 90L70 24M110 90L90 24\" stroke=\"#3cc25e\" stroke-width=\"7\"/><path d=\"M36 90L66 24M124 90L94 24\" stroke=\"#fff\" stroke-width=\"2.5\"/><rect x=\"62\" y=\"12\" width=\"36\" height=\"14\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\"/><path d=\"M64 14h32M64 18h32M64 22h32M68 12v14M74 12v14M80 12v14M86 12v14M92 12v14\" stroke=\"#ffffff80\"/><path d=\"M56 70l3-8h3l3 8zM98 56l2-6h2l2 6z\" fill=\"#ff7a1a\"/><circle cx=\"80\" cy=\"64\" r=\"7\" fill=\"#fff\" stroke=\"#14213d\" stroke-width=\"1.5\"/><path d=\"M80 60l3 2.5-1 3.5h-4l-1-3.5z\" fill=\"#14213d\"/><circle cx=\"84\" cy=\"34\" r=\"4\" fill=\"#ffd23f\"/><text x=\"80\" y=\"9\" font-size=\"9\" font-weight=\"900\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Tajawal,sans-serif\">الهدف الذهبي ⚽</text></svg>", "adv": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 90\"><defs><linearGradient id=\"a\" x2=\"0\" y2=\"1\"><stop stop-color=\"#0b0618\"/><stop offset=\"1\" stop-color=\"#3b2a7a\"/></linearGradient><radialGradient id=\"n\"><stop stop-color=\"#f0abfc\"/><stop offset=\"1\" stop-color=\"#a855f7\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"160\" height=\"90\" fill=\"url(#a)\"/><circle cx=\"120\" cy=\"26\" r=\"26\" fill=\"url(#n)\"/><circle cx=\"20\" cy=\"12\" r=\"1\" fill=\"#fff\"/><circle cx=\"50\" cy=\"8\" r=\"1\" fill=\"#fff\"/><circle cx=\"90\" cy=\"16\" r=\"1\" fill=\"#fff\"/><path d=\"M0 90L40 60h80l40 30z\" fill=\"#4a3d6b\"/><path d=\"M40 60h80\" stroke=\"#2dd4bf\" stroke-width=\"2\"/><g transform=\"translate(62 50)\"><circle cx=\"0\" cy=\"-8\" r=\"5\" fill=\"#f6c9a0\"/><rect x=\"-5\" y=\"-3\" width=\"10\" height=\"14\" rx=\"3\" fill=\"#c8d0dc\"/><path d=\"M-5-3h10v4h-10z\" fill=\"#14b8a6\"/><path d=\"M6 2l18-14\" stroke=\"#99f6e4\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"-7\" cy=\"4\" r=\"5\" fill=\"#c8d0dc\" stroke=\"#14b8a6\" stroke-width=\"2\"/></g><g transform=\"translate(112 52)\"><path d=\"M-7 12L0-6 7 12z\" fill=\"#1b1030\"/><circle cx=\"0\" cy=\"-9\" r=\"4\" fill=\"#c9b8a6\"/><circle cx=\"-8\" cy=\"0\" r=\"4\" fill=\"#d946ef\"/></g><text x=\"80\" y=\"84\" font-size=\"11\" font-weight=\"900\" text-anchor=\"middle\" fill=\"#fde68a\" font-family=\"Tajawal,sans-serif\">أصداء الأفق ⚔️</text></svg>", "ftb": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 90\"><rect width=\"160\" height=\"90\" fill=\"#1f8f3a\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"><rect x=\"10\" y=\"8\" width=\"140\" height=\"74\"/><path d=\"M80 8v74\"/><circle cx=\"80\" cy=\"45\" r=\"14\"/></g><g stroke=\"#fff\" stroke-width=\"2\"><circle cx=\"40\" cy=\"30\" r=\"7\" fill=\"#e11d48\"/><circle cx=\"40\" cy=\"60\" r=\"7\" fill=\"#e11d48\"/><circle cx=\"110\" cy=\"45\" r=\"7\" fill=\"#2563eb\"/></g><text x=\"80\" y=\"26\" font-size=\"12\" font-weight=\"900\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Tajawal,sans-serif\">ملعب الأبطال 3D</text></svg>", "rr": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 90\"><rect width=\"160\" height=\"90\" fill=\"#2f7d3a\"/><path d=\"M52 0h56l30 90H22z\" fill=\"#2c8fd6\"/><path d=\"M52 0L22 90M108 0l30 90\" stroke=\"#bfe9ff\" stroke-width=\"2\" fill=\"none\"/><rect x=\"40\" y=\"14\" width=\"80\" height=\"9\" fill=\"#8a8f98\"/><rect x=\"40\" y=\"12\" width=\"80\" height=\"3\" fill=\"#c9ced6\"/><path d=\"M80 44l9 26-9-5-9 5z\" fill=\"#ffd23f\" stroke=\"#fff\" stroke-width=\"1.5\"/><path d=\"M80 48v14\" stroke=\"#e08a00\" stroke-width=\"2\"/><rect x=\"100\" y=\"56\" width=\"14\" height=\"7\" rx=\"2\" fill=\"#2d3340\"/><rect x=\"48\" y=\"40\" width=\"12\" height=\"9\" rx=\"2\" fill=\"#e11d48\"/><text x=\"48\" y=\"48\" font-size=\"7\" font-weight=\"900\" fill=\"#fff\" font-family=\"Tajawal,sans-serif\">F</text><circle cx=\"66\" cy=\"28\" r=\"5\" fill=\"#ff8a1f\" opacity=\".9\"/><text x=\"80\" y=\"84\" font-size=\"11\" font-weight=\"900\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Tajawal,sans-serif\">RIVER RAID 3D</text></svg>"};
+  var SVG = {"obst": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 90\"><rect width=\"160\" height=\"90\" fill=\"#4fb3ff\"/><path d=\"M55 22h50l45 68H10z\" fill=\"#ff7ab8\"/><path d=\"M45 38h70l9 13H36z\" fill=\"#ffe14a\"/><path d=\"M55 22h50l2 4H52z\" fill=\"#fff\"/><rect x=\"30\" y=\"58\" width=\"100\" height=\"6\" rx=\"3\" fill=\"#e5484d\"/><circle cx=\"58\" cy=\"44\" r=\"7\" fill=\"#8b3fc4\"/><circle cx=\"104\" cy=\"45\" r=\"7\" fill=\"#ff7a1a\"/><circle cx=\"80\" cy=\"58\" r=\"7\" fill=\"#f1c19a\"/><rect x=\"72\" y=\"65\" width=\"16\" height=\"14\" rx=\"5\" fill=\"#1e66f5\"/><text x=\"80\" y=\"16\" font-size=\"11\" font-weight=\"900\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Tajawal,sans-serif\">سباق العقبات 3D</text></svg>", "pp": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 90\"><defs><linearGradient id=\"g\" x2=\"0\" y2=\"1\"><stop stop-color=\"#f6d28f\"/><stop offset=\"1\" stop-color=\"#b9772f\"/></linearGradient></defs><rect width=\"160\" height=\"90\" fill=\"url(#g)\"/><path d=\"M20 90V38a22 22 0 0144 0v52zM96 90V38a22 22 0 0144 0v52z\" fill=\"#5a3a1a\" opacity=\".55\"/><path d=\"M0 70h160v20H0z\" fill=\"#8a5a2a\"/><path d=\"M20 60h50v6H20zM90 50h50v6H90z\" fill=\"#d9a45c\"/><g transform=\"translate(52 38)\"><circle cx=\"0\" cy=\"-8\" r=\"5\" fill=\"#f1c19a\"/><path d=\"M-5 -3h10v14h-10z\" fill=\"#2a4a8a\"/><path d=\"M-9 4l-9 8M9 4l12 -6\" stroke=\"#2a4a8a\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M-3 11l-4 10M3 11l5 8\" stroke=\"#3a2a1a\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M12 -8l12 -10\" stroke=\"#e8f0ff\" stroke-width=\"2\"/></g><path d=\"M100 20l4 -8 4 8 4 -8 4 8z\" fill=\"#ffd23f\"/><text x=\"80\" y=\"84\" font-size=\"11\" font-weight=\"900\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Tajawal,sans-serif\">أمير فارس 3D</text></svg>", "goldgoal": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 90\"><defs><linearGradient id=\"a\" x2=\"0\" y2=\"1\"><stop stop-color=\"#1f6fe8\"/><stop offset=\"1\" stop-color=\"#bfe9ff\"/></linearGradient></defs><rect width=\"160\" height=\"90\" fill=\"url(#a)\"/><path d=\"M36 90L66 24h28l30 66z\" fill=\"#2fa84f\"/><path d=\"M50 90L70 24M110 90L90 24\" stroke=\"#3cc25e\" stroke-width=\"7\"/><path d=\"M36 90L66 24M124 90L94 24\" stroke=\"#fff\" stroke-width=\"2.5\"/><rect x=\"62\" y=\"12\" width=\"36\" height=\"14\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\"/><path d=\"M64 14h32M64 18h32M64 22h32M68 12v14M74 12v14M80 12v14M86 12v14M92 12v14\" stroke=\"#ffffff80\"/><path d=\"M56 70l3-8h3l3 8zM98 56l2-6h2l2 6z\" fill=\"#ff7a1a\"/><circle cx=\"80\" cy=\"64\" r=\"7\" fill=\"#fff\" stroke=\"#14213d\" stroke-width=\"1.5\"/><path d=\"M80 60l3 2.5-1 3.5h-4l-1-3.5z\" fill=\"#14213d\"/><circle cx=\"84\" cy=\"34\" r=\"4\" fill=\"#ffd23f\"/><text x=\"80\" y=\"9\" font-size=\"9\" font-weight=\"900\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Tajawal,sans-serif\">الهدف الذهبي ⚽</text></svg>", "adv": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 90\"><defs><linearGradient id=\"a\" x2=\"0\" y2=\"1\"><stop stop-color=\"#0b0618\"/><stop offset=\"1\" stop-color=\"#3b2a7a\"/></linearGradient><radialGradient id=\"n\"><stop stop-color=\"#f0abfc\"/><stop offset=\"1\" stop-color=\"#a855f7\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"160\" height=\"90\" fill=\"url(#a)\"/><circle cx=\"120\" cy=\"26\" r=\"26\" fill=\"url(#n)\"/><circle cx=\"20\" cy=\"12\" r=\"1\" fill=\"#fff\"/><circle cx=\"50\" cy=\"8\" r=\"1\" fill=\"#fff\"/><circle cx=\"90\" cy=\"16\" r=\"1\" fill=\"#fff\"/><path d=\"M0 90L40 60h80l40 30z\" fill=\"#4a3d6b\"/><path d=\"M40 60h80\" stroke=\"#2dd4bf\" stroke-width=\"2\"/><g transform=\"translate(62 50)\"><circle cx=\"0\" cy=\"-8\" r=\"5\" fill=\"#f6c9a0\"/><rect x=\"-5\" y=\"-3\" width=\"10\" height=\"14\" rx=\"3\" fill=\"#c8d0dc\"/><path d=\"M-5-3h10v4h-10z\" fill=\"#14b8a6\"/><path d=\"M6 2l18-14\" stroke=\"#99f6e4\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"-7\" cy=\"4\" r=\"5\" fill=\"#c8d0dc\" stroke=\"#14b8a6\" stroke-width=\"2\"/></g><g transform=\"translate(112 52)\"><path d=\"M-7 12L0-6 7 12z\" fill=\"#1b1030\"/><circle cx=\"0\" cy=\"-9\" r=\"4\" fill=\"#c9b8a6\"/><circle cx=\"-8\" cy=\"0\" r=\"4\" fill=\"#d946ef\"/></g><text x=\"80\" y=\"84\" font-size=\"11\" font-weight=\"900\" text-anchor=\"middle\" fill=\"#fde68a\" font-family=\"Tajawal,sans-serif\">أصداء الأفق ⚔️</text></svg>", "ftb": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 90\"><rect width=\"160\" height=\"90\" fill=\"#1f8f3a\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"><rect x=\"10\" y=\"8\" width=\"140\" height=\"74\"/><path d=\"M80 8v74\"/><circle cx=\"80\" cy=\"45\" r=\"14\"/></g><g stroke=\"#fff\" stroke-width=\"2\"><circle cx=\"40\" cy=\"30\" r=\"7\" fill=\"#e11d48\"/><circle cx=\"40\" cy=\"60\" r=\"7\" fill=\"#e11d48\"/><circle cx=\"110\" cy=\"45\" r=\"7\" fill=\"#2563eb\"/></g><text x=\"80\" y=\"26\" font-size=\"12\" font-weight=\"900\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Tajawal,sans-serif\">ملعب الأبطال 3D</text></svg>", "rr": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 90\"><rect width=\"160\" height=\"90\" fill=\"#2f7d3a\"/><path d=\"M52 0h56l30 90H22z\" fill=\"#2c8fd6\"/><path d=\"M52 0L22 90M108 0l30 90\" stroke=\"#bfe9ff\" stroke-width=\"2\" fill=\"none\"/><rect x=\"40\" y=\"14\" width=\"80\" height=\"9\" fill=\"#8a8f98\"/><rect x=\"40\" y=\"12\" width=\"80\" height=\"3\" fill=\"#c9ced6\"/><path d=\"M80 44l9 26-9-5-9 5z\" fill=\"#ffd23f\" stroke=\"#fff\" stroke-width=\"1.5\"/><path d=\"M80 48v14\" stroke=\"#e08a00\" stroke-width=\"2\"/><rect x=\"100\" y=\"56\" width=\"14\" height=\"7\" rx=\"2\" fill=\"#2d3340\"/><rect x=\"48\" y=\"40\" width=\"12\" height=\"9\" rx=\"2\" fill=\"#e11d48\"/><text x=\"48\" y=\"48\" font-size=\"7\" font-weight=\"900\" fill=\"#fff\" font-family=\"Tajawal,sans-serif\">F</text><circle cx=\"66\" cy=\"28\" r=\"5\" fill=\"#ff8a1f\" opacity=\".9\"/><text x=\"80\" y=\"84\" font-size=\"11\" font-weight=\"900\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Tajawal,sans-serif\">RIVER RAID 3D</text></svg>"};
 
   function inherit(C, P) {
     var F = function () {};
@@ -38,7 +38,7 @@
           var q = D.waiting || []; D.waiting = null;
           q.forEach(function (a) { try { a[0].drawImage(D.img, 0, 0, a[1], a[2]); } catch (e) {} });
         };
-        D.img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(D.svg);
+        D.img.src = D.src || "data:image/svg+xml;charset=utf-8," + encodeURIComponent(D.svg);
       }
     };
   }
@@ -457,6 +457,10 @@
   var ARC = {
     riverraid: { pl: "✈️", foe: ["🚢", "🚁", "💣"], star: "⛽", act: "🚀", lab: "أطلق", bg: ["#2a9be8", "#0c4a8a"], side: "#2f7d3a", hint: "حرّك طائرتك والتقط الوقود وأطلق على الأعداء" },
     prince: { pl: "🤺", foe: ["🔥", "🗡️", "🪤"], star: "💎", act: "⚔️", lab: "اضرب", bg: ["#e6b567", "#7a4a1c"], side: "#5a3a1a", hint: "حرّك الأمير والتقط الجواهر واضرب الفخاخ" },
+    quest: { pl: "🦸", foe: ["🪵", "🪨", "🌵"], star: "⭐", act: "⚔️", lab: "اضرب", bg: ["#6ec6ff", "#5fbf4a"], side: "#b5763a", hint: "حرّك بطلك واجمع النجوم وتفادَ العقبات", act3: "🦘", lab3: "اقفز", hint3: "اضغط في أي مكان لتقفز فوق العقبات" },
+    carrace: { pl: "🏎️", foe: ["🔴", "🟣", "🟠"], star: "⭐", act: "💥", lab: "أطلق", bg: ["#454a5a", "#2b2f3b"], side: "#ef4444", hint: "قُد سيارتك وتفادَ الكرات والتقط النجوم" },
+    icy: { pl: "🧗", foe: ["🪨", "🧊", "❄️"], star: "⭐", act: "⛏️", lab: "اكسر", bg: ["#dff2ff", "#8fc4ea"], side: "#5fa8dd", hint: "اصعد وتفادَ العقبات والتقط النجوم" },
+    obst: { pl: "🏃", foe: ["🔴", "🟣", "🟠"], star: "⭐", act: "👊", lab: "ادفع", bg: ["#ff7ab8", "#4fb3ff"], side: "#ffe14a", hint: "اركض وتفادَ الكرات والتقط النجوم" },
     goldgoal: { pl: "⚽", foe: ["🧱", "🚧", "👟"], star: "🏅", act: "🦵", lab: "اركل", bg: ["#3cbf5e", "#1c7a36"], side: "#ffffff", hint: "راوغ بالكرة والتقط الميداليات واركل المدافعين" },
     adv: { pl: "🛡️", foe: ["👾", "☄️", "💀"], star: "✨", act: "⚔️", lab: "اضرب", bg: ["#3b2a7a", "#0b0618"], side: "#2dd4bf", hint: "حرّك فارسك والتقط البلورات واضرب الوحوش" }
     ,
@@ -483,7 +487,7 @@
     pl.style.background = "#050819"; window.RC_PLAYING = 0; this.pw = 0;
     try {
       var ok3 = window.THREE && window.RC_MODE3D && window.RC_MODE3D();
-      var wid = ID === "riverraid" ? "rr" : ID === "prince" ? "pp" : "";
+      var wid = ID === "riverraid" ? "rr" : ID === "prince" ? "pp" : ID === "obst" ? "ob" : ID === "quest" ? "qs" : ID === "carrace" ? "ca" : ID === "icy" ? "ic" : "";
       if (ok3 && wid && window.RC_WORLD && window.RC_WORLD.id === wid) {
         /* نفس مشهد اللعبة الحقيقي بالتحكم الكامل */
         window.RC_PLAYING = 1; this.pw = 1; pl.style.background = "transparent";
@@ -549,11 +553,14 @@
         if (k === 32 || k === 13 || k === 38) inp.act = 0;
       }, false);
       pl.querySelector("[data-a]").innerHTML = '<span style="font-size:32px">' + A.act + "</span><br>" + A.lab;
+      pl.addEventListener("touchstart", function (e) { if (A.act3 && self.pw && e.target.tagName !== "BUTTON") inp.act = 1; }, false);
+      pl.addEventListener("touchend", function () { if (A.act3) inp.act = 0; }, false);
     }
     if (!this.pOn) {
       this.pOn = 1; this.pSent = 0; this.pT = 0; this.m3 = null;
       this.arcR(A, pl);
       this.g = { x: 0.5, sh: [], fo: [], st: [], got: 0, hit: 0, inv: 0, cd: 0, spawn: 0.3, sspawn: 0.2, scroll: 0, fx: [] };
+      if (A.act3) pl.querySelector("[data-a]").innerHTML = '<span style="font-size:32px">' + (this.pw ? A.act3 : A.act) + "</span><br>" + (this.pw ? A.lab3 : A.lab);
       this.sf("pick");
     }
     var G = this.g; window.RC_G = G; var inp = this.inp, total = Math.max(2, s.pl || 6), end = Math.max(1.5, total - 1);
@@ -626,7 +633,7 @@
     }
     pl.querySelector("[data-sc]").innerHTML = A.star + " " + G.got + " / " + need1 + (tier ? " ✅" : "");
     pl.querySelector("[data-tm]").innerHTML = "⏱ " + Math.max(0, Math.ceil(end - this.pT)) + "s";
-    pl.querySelector("[data-ms]").innerHTML = playing ? (this.pT < 2.5 ? A.hint : "") : (tier ? "🎉 أحسنت! حصلت على " + (tier > 1 ? "خطوتين" : "خطوة") + " إضافية" : "حاول مرة أخرى في الجولة القادمة — استعد للسؤال");
+    pl.querySelector("[data-ms]").innerHTML = playing ? (this.pT < 2.5 ? (this.pw && A.hint3) || A.hint : "") : (tier ? "🎉 أحسنت! حصلت على " + (tier > 1 ? "خطوتين" : "خطوة") + " إضافية" : "حاول مرة أخرى في الجولة القادمة — استعد للسؤال");
     pl.querySelector("[data-l]").style.display = pl.querySelector("[data-r]").style.display = pl.querySelector("[data-a]").style.display = playing ? "block" : "none";
   };
   View.prototype.destroy = function () {
@@ -711,6 +718,54 @@
   }
 
   makeRace({
+    id: "quest", name: "مغامرة الأبطال 3D", icon: "🦸", gate: "🏰", bg: "#3f7fd0", src: "lab/thumb/quest.jpg", plane: 0,
+    unit: "خطوة", stage: "المنطقة", verb: "لينطلق", ok: "🦸 انطلق!", fast: "⚡ انطلاقة سريعة!", done: "وصلت إلى القلعة!",
+    arrive: " وصل إلى القلعة!", win: "انتهت المغامرة. ألف مبروك ", reached: "وصلت إلى الخطوة",
+    teach: "كل بطل يعبر التلال والحفر بإجاباته حتى القلعة",
+    intro: "كل إجابة صحيحة خطوة، والسريعة خطوتان.<br>بعدها تلعب ثواني: اضغط لتقفز فوق العقبات وتكسب خطوات إضافية.<br>الخطأ يوقفك 3 ثوانٍ، وأول من يصل يفوز.",
+    worlds: [
+      { n: "التلال الخضراء", sky: "#8fd3ff", far: "#7ccf7a", top: "#5fbf4a", side: "#b5763a", water: "#3d82cf" },
+      { n: "وادي المغامرة", sky: "#ffd9a0", far: "#d99a5a", top: "#e6b04a", side: "#8a5a32", water: "#3d82cf" },
+      { n: "طريق القلعة", sky: "#cfd8ff", far: "#8fa8d8", top: "#7cc6a0", side: "#5a6a9a", water: "#3d82cf" }
+    ]
+  });
+  makeRace({
+    id: "carrace", name: "سباق السيارات 3D", icon: "🏎️", gate: "🏁", bg: "#c81e3a", src: "lab/thumb/carrace.jpg", plane: 0,
+    unit: "خطوة", stage: "المرحلة", verb: "لتنطلق", ok: "🏎️ انطلق!", fast: "⚡ انطلاقة سريعة!", done: "وصلت خط النهاية!",
+    arrive: " وصل خط النهاية!", win: "انتهى السباق. ألف مبروك ", reached: "وصلت إلى الخطوة",
+    teach: "كل طالب يقود سيارته بإجاباته حتى خط النهاية",
+    intro: "كل إجابة صحيحة خطوة، والسريعة خطوتان.<br>بعدها تقود سيارتك ثواني: التقط النجوم وتفادَ الكرات لتكسب خطوات إضافية.<br>الخطأ يوقفك 3 ثوانٍ، وأول من يصل يفوز.",
+    worlds: [
+      { n: "بداية الحلبة", sky: "#4fb0ff", far: "#7ccf7a", top: "#454a5a", side: "#ef4444", water: "#3d82cf" },
+      { n: "منتصف الحلبة", sky: "#a6e3ff", far: "#ffd98a", top: "#545a6c", side: "#ffd23f", water: "#3d82cf" },
+      { n: "خط النهاية", sky: "#ffe8b8", far: "#9b8cff", top: "#454a5a", side: "#ffffff", water: "#3d82cf" }
+    ]
+  });
+  makeRace({
+    id: "icy", name: "تسلّق الجبل الجليدي 3D", icon: "🧗", gate: "🚩", bg: "#5fa8dd", src: "lab/thumb/icy.jpg", plane: 0,
+    unit: "خطوة", stage: "المعسكر", verb: "لتصعد", ok: "🧗 اصعد!", fast: "⚡ صعود سريع!", done: "وصلت القمة!",
+    arrive: " وصل القمة!", win: "انتهى التسلّق. ألف مبروك ", reached: "وصلت إلى الخطوة",
+    teach: "كل طالب يتسلّق الجبل بإجاباته حتى القمة",
+    intro: "كل إجابة صحيحة خطوة، والسريعة خطوتان.<br>بعدها تلعب ثواني: التقط النجوم وتفادَ الكرات واصعد السلالم لتكسب خطوات إضافية.<br>الخطأ يوقفك 3 ثوانٍ، وأول من يصل القمة يفوز.",
+    worlds: [
+      { n: "سفح الجبل", sky: "#8fd3ff", far: "#cfe8ff", top: "#eef6fb", side: "#8fd3ff", water: "#3d82cf" },
+      { n: "الجروف الجليدية", sky: "#bfe0ff", far: "#a8c8e8", top: "#dff2ff", side: "#5fa8dd", water: "#3d82cf" },
+      { n: "القمة", sky: "#dfe8ff", far: "#8fa8d8", top: "#ffffff", side: "#6f7d92", water: "#3d82cf" }
+    ]
+  });
+  makeRace({
+    id: "obst", name: "سباق العقبات 3D", icon: "🏃", gate: "🏁", bg: "#e0468c", svg: SVG.obst, plane: 0,
+    unit: "خطوة", stage: "المرحلة", verb: "لتركض", ok: "🏃 انطلق!", fast: "⚡ انطلاقة سريعة!", done: "وصلت خط النهاية!",
+    arrive: " وصل خط النهاية!", win: "انتهى السباق. ألف مبروك ", reached: "وصلت إلى الخطوة",
+    teach: "كل طالب يركض بإجاباته ويتخطى العقبات حتى خط النهاية",
+    intro: "كل إجابة صحيحة خطوة، والسريعة خطوتان.<br>بعدها تلعب ثواني: التقط النجوم وتفادَ الكرات لتكسب خطوات إضافية.<br>الخطأ يوقفك 3 ثوانٍ، وأول من يصل يفوز.",
+    worlds: [
+      { n: "بداية المضمار", sky: "#8fd3ff", far: "#7ccf7a", top: "#ff7ab8", side: "#c94f8c", water: "#3d82cf" },
+      { n: "ساحة الكرات", sky: "#bfe9ff", far: "#ffd98a", top: "#ffe14a", side: "#c9a21f", water: "#3d82cf" },
+      { n: "خط النهاية", sky: "#ffd6ea", far: "#9b8cff", top: "#3cc25e", side: "#2f8f4a", water: "#3d82cf" }
+    ]
+  });
+  makeRace({
     id: "goldgoal", name: "الهدف الذهبي 3D", icon: "⚽", gate: "🥅", bg: "#2fa84f", svg: SVG.goldgoal, plane: 0,
     unit: "تمريرة", stage: "الشوط", verb: "لتمرّر الكرة", ok: "⚽ تمريرة!", fast: "⚡ تمريرة سريعة!", done: "سجّلت الهدف الذهبي!",
     arrive: " سجّل الهدف الذهبي!", win: "انتهى السباق. ألف مبروك ", reached: "وصلت إلى التمريرة",
@@ -765,7 +820,7 @@
   }
 
   makeRace({
-    id: "blocks", name: "تفجير البلوكات 3D", icon: "🧩", gate: "💥", bg: "#1e66f5", svg: tileSvg("#6ab8ff", "#1a3f8a", "🧩"), plane: 0,
+    id: "blocks3", name: "تفجير البلوكات 3D", icon: "🧩", gate: "💥", bg: "#1e66f5", svg: tileSvg("#6ab8ff", "#1a3f8a", "🧩"), plane: 0,
     unit: "صف", stage: "المرحلة", verb: "لتفجّر الصفوف", ok: "💥 انفجار!", fast: "⚡ انفجار مزدوج!", done: "فجّرت آخر الصفوف!",
     arrive: " فجّر آخر الصفوف!", win: "انتهت اللعبة. ألف مبروك ", reached: "فجّرت",
     teach: "كل طالب يفجّر البلوكات بإجاباته حتى يصل إلى آخر المراحل",
@@ -810,7 +865,7 @@
     ]
   });
   makeRace({
-    id: "ludo", name: "لودو ستار 3D", icon: "🎲", gate: "🏁", bg: "#e0507a", svg: tileSvg("#ff8fc0", "#6a1a3a", "🎲"), plane: 0,
+    id: "ludo3", name: "لودو ستار 3D", icon: "🎲", gate: "🏁", bg: "#e0507a", svg: tileSvg("#ff8fc0", "#6a1a3a", "🎲"), plane: 0,
     unit: "خطوة", stage: "الدورة", verb: "لتتقدّم", ok: "🎲 تقدّم!", fast: "⚡ قفزة نجمية!", done: "وصلت إلى النجمة!",
     arrive: " وصل إلى النجمة!", win: "انتهى السباق. ألف مبروك ", reached: "تقدّمت",
     teach: "كل طالب يتقدّم على لوحة لودو بإجاباته حتى يصل إلى النجمة",

@@ -4,10 +4,14 @@
   var view = null, apply = null, shut = null, box = null, btn = null, loading = 0, round = null;
   var lastSeen = 0, zero = 0, off = false, gl = null, frames = 0, since = 0, kind = "", race = null, names = "", top = 0, best = [];
   var FILES = { prince: ["prince3d-game.js?v=2", "princeOpen"], snake: ["snake3d-game.js?v=2", "snkOpen"], tower: ["tower3d-game.js", "towerOpen"], tree: ["tree3d-game.js", "treeOpen"],
-    goldgoal: ["goldgoal3d-game.js?v=1", "goldgoalOpen"], adv: ["adv3d-game.js?v=1", "advOpen"], riverraid: ["riverraid3d-game.js?v=2", "rrOpen"], ftb: ["ftb3d-game.js?v=1", "ftbOpen"] };
+    goldgoal: ["goldgoal3d-game.js?v=1", "goldgoalOpen"], adv: ["adv3d-game.js?v=1", "advOpen"], riverraid: ["riverraid3d-game.js?v=2", "rrOpen"], ftb: ["ftb3d-game.js?v=1", "ftbOpen"], obst: ["obstacle3d-game.js?v=1", "obstRaceOpen"], hideseek: ["hideseek3d-game.js?v=1", "hsOpen"], quest: ["quest3d-game.js?v=1", "questRaceOpen"],
+    fall: ["pg3d-game.js?v=1", "flOpen"], hex: ["pg3d-game.js?v=1", "hxOpen"], rlg: ["rlg3d-game.js?v=1", "rlgRaceOpen"],
+    carrace: ["carrace3d-game.js?v=1", "carraceRaceOpen"], icy: ["icy3d-game.js?v=1", "icyRaceOpen"], snl: ["snl3d-game.js?v=1", "snlRaceOpen"] };
+  /* ألعاب يأخذ مشهدها لقطة المحرك كما هي */
+  var RAW = { hideseek: 1, fall: 1, hex: 1, rlg: 1, snl: 1 };
   /* ألعاب فردية بإيقاع كل طالب: حالتها في view.s.P = [الاسم، الخطوات، الترتيب، سؤال مفتوح، أخطاء، إجابات صحيحة] */
-  var PACEK = { prince: 1, goldgoal: 1, adv: 1, riverraid: 1 };
-  var TILES = ["snake", "tower", "tree", "goldgoal", "adv", "riverraid", "prince", "ftb"];
+  var PACEK = { prince: 1, goldgoal: 1, adv: 1, riverraid: 1, obst: 1, quest: 1, carrace: 1, icy: 1 };
+  var TILES = ["snake", "tower", "tree", "goldgoal", "adv", "riverraid", "prince", "ftb", "obst", "quest", "hideseek", "fall", "hex", "rlg", "carrace", "icy", "snl"];
   if (window.G2) {
     var oldDraw = G2.draw;
     G2.draw = function (g, ctx, w, h, list) {
@@ -267,10 +271,10 @@
   function step() {
     var v = view, s = v && v.s, cv = null, g = "";
     var seen = function (c) { return c && document.body.contains(c) && c.offsetWidth > 0 && c.offsetHeight > 0; };
-    var vk = !v || v.dead || !s || !s.P || !s.P.length ? "" : s.g === "snake" ? "snake" : s.g === "castle" && s.fb ? "ftb" : PACEK[s.x] ? s.x : PACEK[s.g] ? s.g : "";
+    var vk = !v || v.dead || !s || !s.P || !s.P.length ? "" : s.g === "snake" ? "snake" : s.g === "castle" && s.fb ? "ftb" : RAW[s.g] ? (s.ph === "champ" ? "" : s.g) : PACEK[s.x] ? s.x : PACEK[s.g] ? s.g : "";
     if (vk && seen(v.cv)) { g = vk; cv = v.cv; }
     else if (race && race.list.length && seen(race.cv)) { g = race.g; cv = race.cv; }
-    if (!g && kind && kind !== "snake" && kind !== "ftb" && !PACEK[kind] && shut && Date.now() - lastSeen < 30000) {
+    if (!g && kind && kind !== "snake" && kind !== "ftb" && !RAW[kind] && !PACEK[kind] && shut && Date.now() - lastSeen < 30000) {
       box.style.display = "none"; if (btn) btn.style.display = "none"; since = 0; return;
     }
     if (g) lastSeen = Date.now();
@@ -290,12 +294,12 @@
       if (!loading) { loading = 1; load((window.THREE ? [] : ["three.min.js"]).concat(FILES[g][0])); }
       return;
     }
-    if (g === "snake" || PACEK[g] || g === "ftb") {
+    if (g === "snake" || PACEK[g] || g === "ftb" || RAW[g]) {
       if (shut && round !== s.r) close();
       if (!shut) { open(); round = s.r; if (g === "ftb") fbStart(); }
     } else if (!shut) { open(); round = 0; names = ""; top = 0; }
     box.classList.add("r3d");
-    if (g === "snake") feed(s); else if (PACEK[g]) feedPace(s); else if (g === "ftb") fbFeed(s); else feedRace(race.list);
+    if (RAW[g]) apply(s); else if (g === "snake") feed(s); else if (PACEK[g]) feedPace(s); else if (g === "ftb") fbFeed(s); else feedRace(race.list);
     box.style.cssText = window.RC_PLAYING || window.RC_FULL ? "left:0;top:0;width:100vw;height:100vh;right:auto;bottom:auto;padding:0;overflow:hidden;pointer-events:none;z-index:2147481000" : "left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;right:auto;bottom:auto;padding:0;overflow:hidden;pointer-events:none";
   }
   setInterval(function () {
