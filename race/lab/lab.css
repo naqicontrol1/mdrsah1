@@ -45,9 +45,16 @@ select{font:inherit;border-radius:12px;border:2px solid #a9b8cb;padding:7px 10px
 .tb{overflow-x:auto;max-height:52vh;overflow-y:auto}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:right;padding:7px 8px;border-bottom:1px solid #d3dde9;white-space:nowrap}th{color:#4d6078}
 .off{opacity:.45}
 /* تصحيحات شكل الألعاب على شاشة الطالب */
-.isstu #chr .ctl{display:none}
+.isstu #chr .ctl,.isstu #bmb .ctl,.isstu #cwh .ctl{display:none}
 .sw.low{top:auto;bottom:10px}
 @media(max-width:700px){.isstu #kba .kt{top:4px}.isstu #kba .tm{top:50px;left:6px;transform:scale(.72);transform-origin:top left;white-space:nowrap}}
 .isstu #obstacle header,.isstu #obstacle .ctl,.isstu #obstacle aside,.isstu #obstacle>.card,.isstu #obstacle .set{display:none!important}
 .isstu #obstacle{padding:0;gap:0}
-.isstu #chr .mebar{padding-left:54px}
+.isstu #maze header,.isstu #maze .ctl,.isstu #maze aside,.isstu #maze>.card,.isstu #maze .set{display:none!important}.isstu #maze{padding:0;gap:0}
+.isstu #isle header,.isstu #isle .ctl,.isstu #isle aside,.isstu #isle>.card,.isstu #isle .set{display:none!important}.isstu #isle{padding:0;gap:0}
+.isstu #heroes header,.isstu #heroes .ctl,.isstu #heroes aside,.isstu #heroes>.card,.isstu #heroes .set{display:none!important}.isstu #heroes{padding:0;gap:0}
+.isstu #ludo header,.isstu #ludo .ctl,.isstu #ludo aside,.isstu #ludo>.card,.isstu #ludo .set{display:none!important}.isstu #ludo{padding:0;gap:0}
+.isstu #maze [data-mm],.isstu #isle [data-mm]{top:50px!important}
+.isstu #chr .mebar,.isstu #bmb .mebar,.isstu #cwh .mebar{padding-left:54px}
+
+.isstu #maze .hud,.isstu #isle .hud,.isstu #heroes .hud,.isstu #ludo .hud{top:42px}.isstu #maze [data-mm],.isstu #isle [data-mm]{top:92px!important}.isstu #bbk .hd{padding-left:54px}

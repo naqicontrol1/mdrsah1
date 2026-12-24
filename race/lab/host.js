@@ -30,7 +30,7 @@
     if (!out.length) { alert("كل الأسئلة خياراتها صور، وهذه الألعاب تحتاج خيارات مكتوبة."); return; }
     L.order.forEach(function (i) { if (L.players[i] && L.players[i].bot) bots.push(L.players[i].n.replace(/\s*\(تجريبي\)/, "")); });
     RCLAB.data = { g: g, t: "", qs: out, skip: skip, bots: bots, code: L.room, sec: +document.getElementById("sec").value || 20, read: document.getElementById("read").checked };
-    fr = document.createElement("iframe"); fr.src = "lab/teacher.html?v=2"; fr.title = "ألعاب 3D المباشرة"; fr.allow = "autoplay; fullscreen";
+    fr = document.createElement("iframe"); fr.src = "lab/teacher.html?v=5"; fr.title = "ألعاب 3D المباشرة"; fr.allow = "autoplay; fullscreen";
     fr.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;border:0;z-index:99998;background:#eef3f8";
     document.documentElement.style.overflow = "hidden"; document.body.appendChild(fr);
     tm = setInterval(function () { if (st) H().push(); }, 4000);

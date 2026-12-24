@@ -11,7 +11,7 @@
     off(); key = k; window.rcLabOn = 1;
     fr = document.createElement("iframe"); fr.title = "اللعبة"; fr.setAttribute("allow", "autoplay; fullscreen");
     fr.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;border:0;z-index:99998;background:#eef3f8";
-    fr.src = "lab/index.html?v=2#r=" + l.r + "&id=" + id + "&n=" + encodeURIComponent(s.me.n);
+    fr.src = "lab/index.html?v=5#r=" + l.r + "&id=" + id + "&n=" + encodeURIComponent(s.me.n);
     document.body.appendChild(fr);
   };
   window.rcLabOff = off;

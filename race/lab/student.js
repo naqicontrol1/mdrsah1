@@ -16,7 +16,7 @@
   function bar(t) { $("bar").hidden = !t; if (t) $("bar").textContent = t; }
   function kick() { if (busy) { again = true; return; } clearTimeout(timer); poll(); }
   function send(qid, k) {
-    if (/^(kbp|fy)\|/.test(qid)) { pos = qid; posK = k; return; }
+    if (/^((kbp|fy|bbs|so)\||bp\d)/.test(qid) || (qid === "fx" && k < 1e9 && !(k & 1 && cur && cur.g === "heroes"))) { pos = qid; posK = k; return; }
     q.push([++seq, qid, k]); kick();
   }
   window.NETC.send = function (m) { if (m && m.t === "a3d") send(String(m.qid), +m.k); };
@@ -70,6 +70,7 @@
     else to.forEach(function (x) { if (x[0] > lastTo) { lastTo = x[0]; fresh.push(x[1]); } });
     if (d.v !== undefined) {
       view = d.v ? JSON.parse(d.v) : null;
+      if (view && view.c && d.me) view.me = JSON.parse(d.me);
       if (view && view.b && d.me) { var w = JSON.parse(d.me); view.b.s = view.b.s.map(function (x) { return x[0] === w[0] ? w : x; }); }
     }
     if ((cur ? cur.o : 0) !== (d.h.o || 0)) { shut(); if (d.h.o) start(d.h.g, d.h.o); }
@@ -82,10 +83,13 @@
   function one(f) { try { f(); } catch (e) { window.onerror(e && e.message); } }
   function feed(v) {
     if (!v || !cur || !cur.ap) return;
+    if (cur.ask) return one(function () { cur.ap(v.a, v.c, v.me, v.c && v.c.im); });
     if (!("a" in v)) return one(function () { cur.ap(v); if (cur.mode === "3d" && v.qz) sayList([v.qz.txt].concat(v.qz.opts)); });
     if (v.a) one(function () { cur.ap(v.a); });
     if (v.b && cur.sh) one(function () { cur.sh({ t: "q3d", oq: v.b }); });
-    var q = cur.g === "chr" && v.a && v.a.ph === "q" ? v.a.q : null;
+    var a = v.a, own = a && a.p && a.p[a.cur] && a.p[a.cur][0] === mine;
+    /* القنبلة والصناديق: يُقرأ السؤال عند صاحب الدور فقط */
+    var q = a && a.ph === "q" && (cur.g === "chr" || ((cur.g === "bmb" || cur.g === "cwh") && own)) ? a.q : null;
     if (q && q.id !== said) { said = q.id; sayList([q.txt].concat(q.opts)); }
   }
   /* ---------- تشغيل اللعبة ---------- */
@@ -114,6 +118,8 @@
     });
   }
   function open(c) {
+    if (L.games[c.g].solo) { var z = L.soloView(c.g, mine, send, false); c.ask = 1; c.ap = z.apply; c.close = z.close; ready(c); return ""; }
+    if (L.games[c.g].ask) { var k = L.askView(c.g, mine, send); c.ask = 1; c.ap = k.apply; c.close = k.close; ready(c); return ""; }
     var r = window.RC3D = L.rc({ v: true, myName: function () { return mine; } }), al = window.alert, er = "";
     window.alert = function (t) { er = String(t); };
     try { window[c.g + "Open"]([], [], 20); } catch (e) { er = (e && e.message) || "خطأ"; }
@@ -124,6 +130,8 @@
     c.ap = r._.apply; c.sh = function (m) { r.show(m); }; ready(c); return "";
   }
   function simple(c) {
+    if (L.games[c.g].solo) { var z = L.soloView(c.g, mine, send, true); c.ask = 1; c.ap = z.apply; c.close = z.close; return ready(c); }
+    if (L.games[c.g].ask) { var k = L.askSimple(c.g, mine, send); c.ask = 1; c.ap = k.apply; c.close = k.close; return ready(c); }
     var s = window.labSimple[c.g](mine, send); c.ap = s.apply; c.sh = s.show; c.close = s.close; ready(c);
   }
   function ready(c) {
@@ -149,6 +157,6 @@
 
   $("dev").textContent = gl ? "" : "جهازك لا يدعم 3D، وستلعب بالعرض البسيط.";
   document.addEventListener("click", function () { stopSayOnce(); }, true);
-  function stopSayOnce() { if (cur && (cur.g === "chr" || cur.g === "kba")) window.stopSay(); }
+  function stopSayOnce() { if (cur && !cur.ask && cur.g !== "obstacle" && cur.g !== "sparktag") window.stopSay(); }
   $("who").textContent = raw; on = true; hbT = -1e6; iv = 500; poll();
 })();

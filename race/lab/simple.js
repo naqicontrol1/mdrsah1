@@ -267,3 +267,54 @@
     };
   };
 })();
+
+/* ===== العرض البسيط للمتاهة والجزيرة والميدان ولودو: لاعبه يتحرك وحده في المشهد، والطالب يجيب عن أسئلته ===== */
+(function () {
+  "use strict";
+  var L = window.LAB, esc = L.esc, now = L.now, COL = ["#1e88e5", "#c96a00", "#8b3fc4", "#15803d"];
+  function own(g) {
+    var o = L.games[g].oq;
+    return function (name, send) {
+      var el = document.createElement("div"), html = "", r = null, idx = -1, q = null, res = null, hold = 0, over = false, top = "", w = null, t0 = 0, iv;
+      el.id = "smp"; el.dir = "rtl"; el.innerHTML = '<div class="sh"><span data-p></span><span data-r></span></div><div data-b></div>'; document.body.appendChild(el);
+      function $(a) { return el.querySelector("[data-" + a + "]"); }
+      function body(h) { if (h !== html) { html = h; $("b").innerHTML = h; } }
+      function draw() {
+        if (over) return;
+        $("p").textContent = w ? o.t(w) : ""; $("r").textContent = w ? "⭐ " + (w[o.p] || 0) : "";
+        if (res && now() < hold) return body('<div class="big ' + (res[0] === 1 ? "ok" : "no") + '">' + (res[0] === 1 ? "✅ صحيح +" + res[2] : "❌ خطأ") + "</div>" + (res[0] === 1 ? o.ok : "سؤال جديد بعد قليل"));
+        if (o.f && w && w[o.f]) return body('<div class="big">🏁 وصلت! المركز ' + w[o.f] + "</div>" + top);
+        if (q) {
+          body('<div class="qh">❓ ' + o.a + ' <b data-l></b></div><div class="qq">' + (q[4] ? '<img src="' + esc(q[4]) + '" alt="">' : "") + esc(q[1]) + '</div><div class="os">' + q[2].map(function (x, k) { return '<button data-k="' + k + '"' + (q.sent ? " disabled" : "") + ' style="background:' + COL[k % 4] + '">' + esc(x) + "</button>"; }).join("") + "</div>");
+          var l = $("l"); if (l) l.textContent = "⏱️ " + q[3]; return;
+        }
+        body('<div class="big">' + (t0 > 0 ? "استعد… " + Math.ceil(t0) : L.games[g].i + " " + o.w) + "</div>" + top);
+      }
+      el.addEventListener("click", function (e) {
+        var b = e.target; while (b && b !== el && !(b.getAttribute && b.getAttribute("data-k") !== null)) b = b.parentNode;
+        if (!b || b === el || !q || q.sent) return;
+        q.sent = 1; b.style.outline = "5px solid #fff"; [].forEach.call(el.querySelectorAll("[data-k]"), function (x) { x.disabled = true; }); try { stopSay(); } catch (x) {} send("oq" + q[0], +b.getAttribute("data-k")); html = "";
+      }, false);
+      iv = setInterval(draw, 200);
+      return {
+        apply: function (d) {
+          if (!d || !d.p) return;
+          if (r !== d.r) { r = d.r; q = res = w = null; over = false; html = ""; }
+          idx = -1; d.p.forEach(function (p, i) { if (p[0] === name) idx = i; });
+          var a = L.order(g, d.p), k = a.map(function (p) { return p[0]; }).indexOf(name);
+          top = a.slice(0, 3).map(function (p, i) { return "<div>" + ["🥇", "🥈", "🥉"][i] + " " + esc(p[0]) + "</div>"; }).join("") + (k >= 0 ? "<div>ترتيبك " + (k + 1) + " من " + a.length + "</div>" : "");
+          if (d.over && !over) { over = true; q = null; body('<div class="big">🏆 انتهت الجولة!</div>' + top); }
+        },
+        show: function (m) {
+          var s = m.oq, v = null; if (!s || s.r !== r || over) return;
+          t0 = s.t0; s.s.forEach(function (x) { if (x[0] === idx) v = x; }); if (!v) return; w = v;
+          if (v[o.r] && (!res || v[o.r][1] !== res[1])) { res = v[o.r]; hold = now() + (res[0] === 1 ? 1000 : 3000); }
+          if (v[o.q]) { if (!q || q[0] !== v[o.q][0]) { q = v[o.q]; try { sayList([q[1]].concat(q[2])); } catch (e) {} } else q[3] = v[o.q][3]; } else q = null;
+          draw();
+        },
+        close: function () { clearInterval(iv); if (el.parentNode) el.parentNode.removeChild(el); }
+      };
+    };
+  }
+  ["maze", "isle", "heroes", "ludo"].forEach(function (g) { window.labSimple[g] = own(g); });
+})();
