@@ -23,7 +23,7 @@
     var s = ++ses; clearTimeout(timer);
     L.post({ op: "new" }, function (c, d) {
       if (s !== ses || gone) return;
-      if (c !== 200) { bar(d && d.e === "nowrite" ? "المجلد lab/api/data لا يقبل الكتابة. اجعل صلاحيته 755 أو 775." : "تعذّر الاتصال… نعيد المحاولة. تأكد من رفع الملف lab/api/lab.php"); timer = setTimeout(create, 3000); return; }
+      if (c !== 200) { bar(d && d.e === "nowrite" ? "المجلد lab/api/data لا يقبل الكتابة. اجعل صلاحيته 755 أو 775." : (L.fb ? "تعذّر الاتصال بقاعدة Firebase… نعيد المحاولة" : "تعذّر الاتصال… نعيد المحاولة. موقعك لا يشغّل PHP؟ أضف رابط Firebase من صفحة setup.html")); timer = setTimeout(create, 3000); return; }
       bar(""); st.set("sessionStorage", "host", d.r + ":" + d.k); use(d.r, d.k);
     });
   }
@@ -228,8 +228,11 @@
   $("ttl").textContent = D.t; $("how").textContent = info.d; $("code").textContent = D.code;
   $("info").textContent = "الأسئلة: " + qs.length + " · وقت السؤال: " + D.sec + " ثانية (من إعدادات الأداة)" + (D.skip ? " · استُبعد " + D.skip + " سؤال خياراته صور" : "");
   if (info.set) { $("setL").hidden = false; $("setT").textContent = info.set.t; $("set").innerHTML = info.set.o.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === info.set.v ? " selected" : "") + ">" + o[1] + "</option>"; }).join(""); }
+  if (L.fb) { $("d3").checked = parent.RCD3 ? parent.RCD3.get() !== 0 : true; $("d3").onchange = function () { if (parent.RCD3) parent.RCD3.set($("d3").checked ? 1 : 0); }; }
+  else {
   var x3 = new XMLHttpRequest(); x3.open("GET", "../api/d3.php?t=" + Date.now()); x3.onload = function () { if (x3.status === 200) $("d3").checked = x3.responseText.trim() !== "0"; }; x3.send();
   $("d3").onchange = function () { var x = new XMLHttpRequest(); x.open("POST", "../api/d3.php"); x.setRequestHeader("Content-Type", "application/x-www-form-urlencoded"); x.send("v=" + ($("d3").checked ? 1 : 0)); };
+  }
   $("go").onclick = play;
   $("back").onclick = function () { gone = true; ses++; clearTimeout(timer); stopSay(); host.close(); };
   D.bots.forEach(function (n, i) { add("pbot" + i + "xxxx", n, true); });
