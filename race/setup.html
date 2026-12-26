@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>إعداد الاتصال — سباق التحدي</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#eef3f8;color:#14213d;font:17px/1.9 Tahoma,Arial,sans-serif;padding:16px}main{max-width:760px;margin:auto}h1{font-size:1.5rem;margin:8px 0}section{background:#fff;border-radius:14px;padding:14px 20px;margin:14px 0}h2{font-size:1.15rem;margin:0 0 6px}ol{margin:6px 0;padding-inline-start:26px}a{color:#1453b8}
+button,.b{font:bold 16px Tahoma,Arial,sans-serif;background:#14213d;color:#fff;border:0;border-radius:10px;padding:10px 20px;cursor:pointer;min-height:44px}button:disabled{opacity:.45;cursor:default}
+input{width:100%;font:16px monospace;padding:12px;border:2px solid #b9c6d8;border-radius:10px;direction:ltr;text-align:left;margin:6px 0 10px}pre{direction:ltr;text-align:left;background:#f3f6fa;border-radius:10px;padding:12px;overflow:auto;font-size:12px;line-height:1.5;max-height:170px}
+#res{margin-top:10px;font-weight:bold;white-space:pre-line}.ok{color:#14683a}.bad{color:#a12a20}code{direction:ltr;unicode-bidi:isolate;background:#f3f6fa;padding:1px 6px;border-radius:6px}</style></head><body><main>
+<h1>إعداد الاتصال</h1>
+<p>GitHub Pages يعرض الصفحات فقط ولا يشغّل PHP، لذلك تحتاج الأداة قاعدة Firebase مجانية يلتقي فيها المعلم والطلاب. تُعد مرة واحدة.</p>
+<section><h2>1) أنشئ القاعدة</h2><ol>
+<li>افتح <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">console.firebase.google.com</a> وادخل بحساب Google، ثم أنشئ مشروعًا (Create a project). لا تحتاج Google Analytics.</li>
+<li>من القائمة اختر <b>Realtime Database</b> (وليس Firestore)، ثم <b>Create Database</b>، واختر أي موقع، ثم <b>Start in locked mode</b>.</li></ol></section>
+<section><h2>2) الصق القواعد</h2><p>في تبويب <b>Rules</b> امسح الموجود، والصق هذا، ثم اضغط <b>Publish</b>:</p><pre id="r">{
+  &quot;rules&quot;: {
+    &quot;.read&quot;: false,
+    &quot;.write&quot;: false,
+    &quot;lite&quot;: {
+      &quot;$room&quot;: {
+        &quot;.read&quot;: &quot;$room.matches(/^[0-9]{4}$/)&quot;,
+        &quot;.write&quot;: &quot;$room.matches(/^[0-9]{4}$/)&quot;,
+        &quot;join&quot;: { &quot;$id&quot;: { &quot;.validate&quot;: &quot;$id.matches(/^p[a-z0-9]{6,14}$/) &amp;&amp; newData.child(&#x27;n&#x27;).isString() &amp;&amp; newData.child(&#x27;n&#x27;).val().length &lt;= 20&quot; } },
+        &quot;ans&quot;:  { &quot;$id&quot;: { &quot;.validate&quot;: &quot;$id.matches(/^p[a-z0-9]{6,14}$/) &amp;&amp; newData.child(&#x27;c&#x27;).isNumber()&quot; } },
+        &quot;$other&quot;: { &quot;.validate&quot;: &quot;$other.matches(/^(host|pub|me|join|ans)$/)&quot; }
+      }
+    }
+  }
+}</pre><button id="cp" type="button">نسخ القواعد</button></section>
+<section><h2>3) الصق رابط القاعدة وافحصه</h2><p>في تبويب <b>Data</b> يظهر الرابط أعلى الجدول، وينتهي بـ <code>firebasedatabase.app</code> أو <code>firebaseio.com</code>.</p>
+<input id="u" placeholder="https://my-project-default-rtdb.firebaseio.com" autocomplete="off" spellcheck="false" aria-label="رابط قاعدة البيانات"><button id="t" type="button">افحص الاتصال</button><div id="res" role="status"></div></section>
+<section><h2>4) ارفع ملف الإعدادات</h2><p>بعد نجاح الفحص نزّل <code>config.js</code> وارفعه في مجلد <code>race</code> على GitHub بدل القديم. انتظر حتى 10 دقائق ثم حدّث صفحة المعلم بـ Ctrl+F5.</p><button id="d" type="button" disabled>تنزيل config.js</button></section>
+</main><script src="config.js?v=fb2"></script><script>
+(function(){var $=function(i){return document.getElementById(i)},good="";if(window.RC&&RC.fb)$("u").value=RC.fb;
+$("cp").onclick=function(){var t=$("r").textContent,b=this;function ok(){b.textContent="✓ نُسخت";setTimeout(function(){b.textContent="نسخ القواعد"},2000)}function old(){var g=document.createRange();g.selectNodeContents($("r"));var s=getSelection();s.removeAllRanges();s.addRange(g);document.execCommand("copy");ok()}if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,old);else old()};
+function say(t,c){$("res").className=c;$("res").textContent=t}
+function req(m,u,b,cb){var x=new XMLHttpRequest(),d=0;function e(c){if(!d){d=1;cb(c,x.responseText)}}x.open(m,u,true);x.timeout=10000;x.onload=function(){e(x.status)};x.onerror=x.ontimeout=function(){e(0)};x.send(b)}
+$("u").oninput=function(){good="";$("d").disabled=true};
+$("t").onclick=function(){var v=$("u").value.trim(),m=/^https:\/\/([a-z0-9-]+\.(?:firebaseio\.com|[a-z0-9-]+\.firebasedatabase\.app))(\/|$)/i.exec(v);$("d").disabled=true;
+if(/console\.firebase/.test(v))return say("هذا رابط لوحة التحكم. انسخ رابط القاعدة من تبويب Data.","bad");if(!m)return say("الرابط غير صحيح. يجب أن يبدأ بـ https وينتهي بـ firebasedatabase.app أو firebaseio.com","bad");
+var f="https://"+m[1],p=f+"/lite/0000/ans/psetup1.json";say("جارٍ الفحص…","");
+req("POST",p+"?x-http-method-override=PUT",'{"c":500}',function(c,t){
+if(c===0)return say("تعذّر الوصول إلى القاعدة. تأكد من الرابط ومن الإنترنت.","bad");
+if(c===404)return say("لا توجد قاعدة بهذا الرابط. انسخه من تبويب Data كما هو.","bad");
+if(c===401)return say("القاعدة موجودة، لكن القواعد لم تُنشر بعد. الصق القواعد من الخطوة 2 واضغط Publish ثم أعد الفحص.","bad");
+if(c!==200)return say("ردّت القاعدة بالرمز "+c+". "+String(t).slice(0,120),"bad");
+req("GET",f+"/lite/0000/ans/psetup1.json",null,function(c2,t2){req("POST",p+"?x-http-method-override=DELETE","",function(){});if(c2!==200||!/500/.test(t2))return say("تمت الكتابة ولم تنجح القراءة. أعد لصق القواعد ثم انشرها.","bad");good=f;$("u").value=f;$("d").disabled=false;say("✓ الاتصال يعمل. نزّل الملف وارفعه.","ok")})})};
+$("d").onclick=function(){if(!good)return;var pin=String((window.RC&&RC.pin)||""),s="/* إعدادات سباق التحدي\n   fb : رابط Firebase Realtime Database\n   pin: رمز لفتح صفحة المعلم (اختياري) */\nwindow.RC = {\n  fb: "+JSON.stringify(good)+",\n  pin: "+JSON.stringify(pin)+"\n};\n",a=document.createElement("a");a.href=URL.createObjectURL(new Blob([s],{type:"text/javascript"}));a.download="config.js";document.body.appendChild(a);a.click();a.remove()};
+})();
+</script></body></html>

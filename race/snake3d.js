@@ -241,6 +241,12 @@
   /* مفتاح الفصل: المعلم يغيّره، وجوالات الطلاب تقرؤه كل 4 ثوانٍ */
   var classOn = true, asked = 0, allBtn = null;
   function flag(v) {
+    /* مع Firebase تُنشر قيمة المفتاح داخل حالة الغرفة بلا ملف PHP */
+    if (window.RC && RC.fb) {
+      if (window.RCD3) { if (v == null) classOn = RCD3.get() !== 0; else RCD3.set(+v); }
+      else classOn = window.RC_D3 !== 0;
+      return;
+    }
     var x = new XMLHttpRequest();
     x.open(v == null ? "GET" : "POST", "api/d3.php?t=" + Date.now());
     x.onload = function () { if (x.status === 200) classOn = x.responseText.trim() !== "0"; };

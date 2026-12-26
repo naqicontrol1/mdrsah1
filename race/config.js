@@ -3,6 +3,6 @@
         مثال: "https://my-project-default-rtdb.europe-west1.firebasedatabase.app"
    pin: رمز لفتح صفحة المعلم (اختياري). قفل خفيف يمنع الطلاب من فتح صفحة المعلم بالخطأ. */
 window.RC = {
-  fb: "",
+  fb: "https://mdrsah-race-default-rtdb.europe-west1.firebasedatabase.app",
   pin: ""
 };
