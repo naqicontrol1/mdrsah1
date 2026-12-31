@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: ulum-class
+    runtime: go
+    plan: free
+    region: frankfurt
+    buildCommand: go build -o server main.go
+    startCommand: ./server
+    healthCheckPath: /healthz
+    envVars:
+      - key: TEACHER_PASSWORD
+        sync: false
